@@ -1,3 +1,4 @@
 * [[Home|home]]
 * [[Install|Installation]]
-* [[Road map|]]
+* [[Quick Start Guide]]
+* [[Road map]]
