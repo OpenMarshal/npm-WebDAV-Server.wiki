@@ -21,28 +21,35 @@ const server = new webdav.WebDAVServer({
 
 // Create a virtual file
 const file = new webdav.VirtualFile('fileWithContent.txt');
-// Set the content of the virtual file
-file.content = 'The content of the virtual file.';
+// Open the file in write mode
+file.write(true, (e, wstream) => {
+    if(e) throw e;
 
-// Add the virtual resources to the root folder
-// Note that you can add resources even when the
-// server is running
-server.addResourceTree({
-    r: new webdav.VirtualFolder('myFirstFolder'),   // path : /myFirstFolder
-    c: [
-        {
-            r: new webdav.VirtualFolder('folder1'), // path : /myFirstFolder/folder1
-            c: new webdav.VirtualFile('file2.txt')  // path : /myFirstFolder/folder1/file2.txt
-        },
-        file                                        // path : /myFirstFolder/fileWithContent.txt
-    ]
-}, e => {
-    if(e)
-        throw e;
-    
-    // Created
+    // Set the content of the virtual file and close it (end)
+    wstream.end('The content of the virtual file.', (e) => {
+        if(e) throw e;
 
-    startTheServer(server);
+        // Add the virtual resources to the root folder
+        // Note that you can add resources even when the
+        // server is running
+        server.addResourceTree({
+            r: new webdav.VirtualFolder('myFirstFolder'),   // path : /myFirstFolder
+            c: [
+                {
+                    r: new webdav.VirtualFolder('folder1'), // path : /myFirstFolder/folder1
+                    c: new webdav.VirtualFile('file2.txt')  // path : /myFirstFolder/folder1/file2.txt
+                },
+                file                                        // path : /myFirstFolder/fileWithContent.txt
+            ]
+        }, e => {
+            if(e)
+                throw e;
+            
+            // Created
+
+            startTheServer(server);
+        });
+    });
 });
 
 function startTheServer(server)
@@ -102,27 +109,33 @@ else
     // Create a virtual file
     const file = new webdav.VirtualFile('fileWithContent.txt');
     // Set the content of the virtual file
-    file.content = 'The content of the virtual file.';
+    file.write(true, (e, wstream) => {
+        if(e) throw e;
 
-    // Add the virtual resources to the root folder
-    // Note that you can add resources even when the
-    // server is running
-    server.addResourceTree({
-        r: new webdav.VirtualFolder('myFirstFolder'),   // path : /myFirstFolder
-        c: [
-            {
-                r: new webdav.VirtualFolder('folder1'), // path : /myFirstFolder/folder1
-                c: new webdav.VirtualFile('file2.txt')  // path : /myFirstFolder/folder1/file2.txt
-            },
-            file                                        // path : /myFirstFolder/fileWithContent.txt
-        ]
-    }, e => {
-        if(e)
-            throw e;
-        
-        // Created
+        wstream.end('The content of the virtual file.', (e) => {
+            if(e) throw e;
 
-        startTheServer(server);
+            // Add the virtual resources to the root folder
+            // Note that you can add resources even when the
+            // server is running
+            server.addResourceTree({
+                r: new webdav.VirtualFolder('myFirstFolder'),   // path : /myFirstFolder
+                c: [
+                    {
+                        r: new webdav.VirtualFolder('folder1'), // path : /myFirstFolder/folder1
+                        c: new webdav.VirtualFile('file2.txt')  // path : /myFirstFolder/folder1/file2.txt
+                    },
+                    file                                        // path : /myFirstFolder/fileWithContent.txt
+                ]
+            }, e => {
+                if(e)
+                    throw e;
+                
+                // Created
+
+                startTheServer(server);
+            });
+        });
     });
 }
 
