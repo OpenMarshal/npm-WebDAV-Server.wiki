@@ -4,9 +4,30 @@ You can find the install/import steps [[here|Installation]].
 
 ## Create your first WebDAV server from the module
 
+### Fast/test version :
+
+```typescript
+// Typescript
+import * as webdav from 'webdav-server'
+// Javascript
+const webdav = require('webdav-server');
+
+const server = new webdav.WebDAVServer({
+    port: 1900
+});
+
+server.afterRequest((arg, next) => {
+    console.log('>>', arg.request.method, arg.uri, '>', arg.response.statusCode, arg.response.statusMessage);
+})
+
+server.start(httpServer => {
+    console.log('Server started with success on the port : ' + httpServer.address().port);
+});
+```
+
 ### Basic version :
 
-```javascript
+```typescript
 // Typescript
 import * as webdav from 'webdav-server'
 // Javascript
@@ -73,7 +94,7 @@ function stopTheServer(server)
 
 ### With auto-saving :
 
-```javascript
+```typescript
 // Typescript
 import * as webdav from 'webdav-server'
 // Javascript
