@@ -6,5 +6,6 @@
   * [[Resources]]
   * [[Persistence]]
   * [[Authentication system]]
+  * [[Supported WebDAV methods]]
   * [[Errors]]
   * [[Common callbacks]]
