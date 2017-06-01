@@ -6,3 +6,4 @@
   * [[Resources]]
   * [[Persistence]]
   * [[Authentication system]]
+  * [[Common callbacks]]
