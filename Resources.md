@@ -48,6 +48,7 @@ interface IResource
     type(callback : ReturnCallback<ResourceType>)
 }
 ```
+For more information about the above callbacks, look at the [[Common callbacks page|Common callbacks]].
 
 A resource can have :
 
