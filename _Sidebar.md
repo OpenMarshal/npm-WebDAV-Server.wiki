@@ -1,12 +1,15 @@
 * [[Home|home]]
 * [[Install|Installation]]
 * [[Quick Start Guide]]
-* [[Road map]]
-* Concepts
+* Resource concepts
   * [[Resources]]
-  * [[Persistence]]
-  * [[Authentication system]]
   * [[Locking system]]
+* User concepts
+  * [[Authentication system]]
+* Server concepts
   * [[Supported WebDAV methods]]
-  * [[Errors]]
   * [[Common callbacks]]
+  * [[Persistence]]
+  * [[Errors]]
+* Project
+  * [[Road map]]
