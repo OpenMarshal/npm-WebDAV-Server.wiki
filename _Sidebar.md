@@ -6,6 +6,7 @@
   * [[Locking system]]
 * User concepts
   * [[Authentication system]]
+  * [[User management and privileges]]
 * Server concepts
   * [[Supported WebDAV methods]]
   * [[WebDAV headers and body]]
