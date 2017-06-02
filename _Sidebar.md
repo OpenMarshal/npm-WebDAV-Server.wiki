@@ -8,6 +8,7 @@
   * [[Authentication system]]
 * Server concepts
   * [[Supported WebDAV methods]]
+  * [[WebDAV headers and body]]
   * [[Common callbacks]]
   * [[Persistence]]
   * [[Errors]]
