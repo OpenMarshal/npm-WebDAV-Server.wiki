@@ -1,4 +1,4 @@
-A file system manager is an bundle of 3 methods and a property :
+A file system manager (called `FSManager` because of its interface name) is an bundle of 3 methods and a property :
 ```typescript
 uid : string
 newResource(fullPath : string, name : string, type : ResourceType, parent : IResource) : IResource;
