@@ -16,3 +16,4 @@
   * [[Errors]]
 * Project
   * [[Road map]]
+  * [[Troubleshooting]]
