@@ -14,6 +14,8 @@
   * [[Common callbacks]]
   * [[Persistence]]
   * [[Errors]]
+* Customizing
+  * [[Custom FSManager]]
 * Project
   * [[Road map]]
   * [[Troubleshooting]]
