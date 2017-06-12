@@ -1,6 +1,7 @@
 * [[Home|home]]
 * [[Install|Installation]]
 * [[Quick Start Guide]]
+* [[Examples]]
 * Resource concepts
   * [[Resources]]
   * [[Locking system]]
