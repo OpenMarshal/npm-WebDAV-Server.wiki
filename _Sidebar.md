@@ -10,6 +10,7 @@
   * [[Authentication system]]
   * [[User management and privileges]]
 * Server concepts
+  * [[Server's-options-and-customizations]]
   * [[Supported WebDAV methods]]
   * [[WebDAV headers and body]]
   * [[Common callbacks]]
