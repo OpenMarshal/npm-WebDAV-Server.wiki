@@ -18,6 +18,7 @@ const server = new webdav.WebDAVServer({
 
 server.afterRequest((arg, next) => {
     console.log('>>', arg.request.method, arg.uri, '>', arg.response.statusCode, arg.response.statusMessage);
+    next();
 })
 
 server.start(httpServer => {
@@ -100,13 +101,16 @@ import * as webdav from 'webdav-server'
 // Javascript
 const webdav = require('webdav-server');
 
-// Create a WebDAV server with options
-const server = new webdav.WebDAVServer({
-    port: 1900
-});
-
 const persistenceFilePath = './persistence.data';
 
+// Create a WebDAV server with options
+const server = new webdav.WebDAVServer({
+    port: 1900,
+    autoSave: {
+        treeFilePath: persistenceFilePath,
+        tempTreeFilePath: persistenceFilePath + '.tmp'
+    }
+});
 
 if(fs.existsSync(persistenceFilePath))
 { // Load the files from the save file 'persistence.data'
@@ -162,19 +166,6 @@ else
 
 function startTheServer(server)
 {
-    // Save the server after every request
-    server.afterRequest((arg, next) => {
-        server.save((e, data) => {
-            fs.writeFile(persistenceFilePath, JSON.stringify(data, null, 4), e => {
-                if(e)
-                    throw e;
-                
-                // Saved
-            })
-        })
-        next();
-    })
-    
     // Start the server
     server.start(httpServer => {
         console.log('Server started with success on the port : ' + httpServer.address().port);
