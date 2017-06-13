@@ -111,3 +111,20 @@ Implementation/Class | Method
 ## Children
 
 A resource might have children of different type. For instance, A `VirtualFolder` can have children of type `VirtualFile`, `VirtualFolder`, but `PhysicalFile` too (and others). The server makes no restriction on the children type, but the resource itself can. A custom folder resource can restrict the type of its children, for instance, to make a filtering.
+
+## Type
+
+The type of a resource can be (class `ResourceType`) :
+
+-|Is a directory|Is not a directory
+-|-|-
+**Is a file**|Hibrid|File
+**Is not a file**|Directory|NoResource
+
+Here are the differences between the resource types :
+
+-|Hibrid|File|Directory|NoResource
+-|-|-|-|-
+**Can have content**|yes|yes|no|no
+**Can have child resource**|yes|no|yes|no
+**Is standard (RFC)**|no|yes|yes|no
