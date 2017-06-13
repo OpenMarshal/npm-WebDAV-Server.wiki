@@ -82,18 +82,18 @@ const webdav = require('webdav-server');
 
 const server = new webdav.WebDAVServer();
 server.addResourceTree({
-    r: new webdav.VirtualFolder('testFolder'),
+    r: new webdav.VirtualFolder('testFolder'),      // /testFolder
     c: [{
-        r: new webdav.VirtualFolder('test1'),
-        c: new webdav.VirtualFile('test2')
+        r: new webdav.VirtualFolder('test1'),       // /testFolder/test1
+        c: new webdav.VirtualFile('test2')          // /testFolder/test1/test2
     }, {
-        r: new webdav.VirtualFolder('test2'),
+        r: new webdav.VirtualFolder('test2'),       // /testFolder/test2
         c: [{
-            r: new webdav.VirtualFolder('test1'),
-            c: new webdav.VirtualFile('test2')
+            r: new webdav.VirtualFolder('test1'),   // /testFolder/test2/test1
+            c: new webdav.VirtualFile('test2')      // /testFolder/test2/test1/test2
         },{
-            r: new webdav.VirtualFolder('test2'),
-            c: new webdav.VirtualFile('test2')
+            r: new webdav.VirtualFolder('test2'),   // /testFolder/test2/test2
+            c: new webdav.VirtualFile('test2')      // /testFolder/test2/test2/test2
         }]
     }]
 }, (e) => {
