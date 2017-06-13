@@ -31,8 +31,10 @@ server.start(httpServer => {
 ```typescript
 // Typescript
 import * as webdav from 'webdav-server'
+import * as fs from 'fs'
 // Javascript
-const webdav = require('webdav-server');
+const webdav = require('webdav-server'),
+      fs = require('fs');
 
 // Create a WebDAV server with options
 const server = new webdav.WebDAVServer({
@@ -98,8 +100,12 @@ function stopTheServer(server)
 ```typescript
 // Typescript
 import * as webdav from 'webdav-server'
+import * as zlib from 'zlib'
+import * as fs from 'fs'
 // Javascript
-const webdav = require('webdav-server');
+const webdav = require('webdav-server'),
+      zlib = require('zlib')
+      fs = require('fs');
 
 const persistenceFilePath = './persistence.data';
 
@@ -115,7 +121,7 @@ const server = new webdav.WebDAVServer({
 if(fs.existsSync(persistenceFilePath))
 { // Load the files from the save file 'persistence.data'
 
-    server.load(JSON.parse(fs.readFileSync(persistenceFilePath)), [
+    server.load(JSON.parse(zlib.unzipSync(fs.readFileSync(persistenceFilePath))), [
         new webdav.PhysicalFSManager(),
         new webdav.VirtualFSManager(),
         new webdav.RootFSManager()
