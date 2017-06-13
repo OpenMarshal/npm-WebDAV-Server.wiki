@@ -128,3 +128,31 @@ Here are the differences between the resource types :
 **Can have content**|yes|yes|no|no
 **Can have child resource**|yes|no|yes|no
 **Is standard (RFC)**|no|yes|yes|no
+
+## Root resource
+
+The root resource (`class RootResource`) is a resource which disallow almost everything (no copy, no move, etc), but provides a static root folder. It is instanciated by default if no `option.rootResource` is provided to the constructor of the server. This resource is a virtual resource. That's why, if you create a child through the WebDAV interface (HTTP), it will be a virtual resource.
+
+Method|Must be allowed?||Method|Must be allowed?
+-|-|-|-|-
+**create** | no || **delete** | no
+**moveTo** | no || **rename** | no
+**append** | may || **write** | may
+**read** | may || **mimeType** | may
+**size** | may || **getLocks** | yes
+**setLock** | yes || **removeLock** | yes
+**canLock** | yes || **getAvailableLocks** | yes
+**canRemoveLock** | yes || **getLock** | yes
+**addChild** | yes || **removeChild** | yes
+**getChildren** | yes || **setProperty** | yes
+**getProperty** | yes || **removeProperty** | yes
+**getProperties** | yes || **creationDate** | yes
+**lastModifiedDate** | may || **webName** | yes
+**type** | yes
+
+## Resource creation
+
+When a user create a resource through the WebDAV interface (HTTP), it will inherit the parent file system manager. For instance, if you create a file or a folder as a child of the path `/myFolder` and `myFolder` contains a virtual file system manager, then the file or folder created will be a virtual file or a virtual folder. The same reflection can be made with the physical resources and custom resources. The file system manager is in charge of the creation of the resource object (not to call `.create(...)`, just the object). This way, you can have a behavior for a resource (the resource class itself) and a different behavior for its children (the file system manager).
+
+If you create a resource through the module (for instance in JavaScript), you can add as child of a resource the kind of resource you want. You are limited only by the type of the parent resource and its implementation.
+
