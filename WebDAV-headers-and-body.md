@@ -22,6 +22,8 @@ Method | Request | Response
 
 The type of the content in the response can be switcher from the default XML type to the JSON thanks to the HTTP `Accept` header.
 
+The JSON is formatted by [xml-js](https://www.npmjs.com/package/xml-js). The request body supports compact and non-compact JSON. The response body is compact JSON.
+
 ## Headers
 
 Here are the headers used in the default implementation of the server :
