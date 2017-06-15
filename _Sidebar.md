@@ -6,6 +6,7 @@
   * [[Resources]]
   * [[Locking system]]
   * [[File System Managers]]
+  * [[Custom resources]]
 * User concepts
   * [[Authentication system]]
   * [[User management and privileges]]
