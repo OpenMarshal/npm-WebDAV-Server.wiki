@@ -5,20 +5,20 @@ Here are, for each WebDAV method, the type of content of the request and the res
 Method | Request | Response
 -|-|-
 `Proppatch` | XML | XML / JSON
-`Propfind` | - / *XML\** / *JSON\** | XML / JSON
+`Propfind` | - / XML / JSON | XML / JSON
 `Options` | - | -
 `Delete` | - | -
 `Unlock` | - | -
 `Mkcol` | - | -
 `Copy` | - | -
-`Lock` | XML / *JSON\** | XML / JSON
+`Lock` | XML / JSON | XML / JSON
 `Move` | - | -
 `Head` | - | -
-`Post` | - | -
-`Put` | - | -
-`Get` | - | Binary
+`Post` | - / \* | -
+`Put` | - / \* | -
+`Get` | - | \*
 
-\* Not implemented yet
+\* Whatever (binary, text, ...)
 
 The type of the content in the response can be switcher from the default XML type to the JSON thanks to the HTTP `Accept` header.
 
@@ -30,6 +30,7 @@ Header | Method | Description | Example
 -|-|-|-
 Accept | *all* | Define a list of accepted content types. | `Accept: application/json, application/xml`
 Source | `GET` `HEAD` `POST` `PUT` `PROPFIND` | Define if the source of the resource must be targeted (value = T \| F). | `Source: T`
+Translate | `GET` `HEAD` `POST` `PUT` `PROPFIND` | It is the opposite of the `Source` header.
 Destination | `MOVE*` `COPY*` | Define the destination of the operation. | `Destination: http://webdavserver.com/destFolder/destFile`
 Lock-Token | `LOCK response*` `UNLOCK*` | Define the UUID of the new lock or of the lock to remove. | `Lock-Token: <urn:uuid:a515cfa4-5da4-22e1-f5bf-00a0451e6bf7>`
 If | *all* `LOCK refresh*` | Define a condition (for a full description, refer to the [RFC4918 - Header If](http://www.webdav.org/specs/rfc4918.html#HEADER_If)). | `If: (<urn:uuid:a515cfa4-5da4-22e1-f5bf-00a0451e6bf7>)`
