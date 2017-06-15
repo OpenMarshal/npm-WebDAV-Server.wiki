@@ -31,6 +31,8 @@ hostname | `'::'` | Define the scope of the listening server.
 port | `1900` | The default port to use if no port is specified when calling `server.start()`.
 strictMode | `false` | Define if the server must blindly follow the WebDAV RFC (`true`) or allow more flexibility (`false`) (for instance disallow a body in a request which doesn't use a body).
 https | `null` | Define the options to start an HTTPS request listener. This option is directly passed to [`https.createServer(...)`](https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener).
+serverName | `'webdav-server'` | Define the name of the server which will display in the `Server` HTTP header.
+version | *npm version* | Define the version of the server to display in the `Server` HTTP header.
 autoSave | `null` | Define an auto-saver to automatically save the state of the server and taking care of any conflict which can happen while writing the persistence file and limit the number of writes when some are not required (3 PUT in a row will lead to 2 writes, the first and last ones) (the GET request, for instance, doesn't lead to a write). The `autoSave` option is an `object` of type : `{ treeFilePath : string, tempTreeFilePath : string, onSaveError ?: (error : Error) => void, streamProvider ?: (inputStream : Writable, callback : (outputStream ?: Writable) => void) => void }`.
 
 ## HTTP methods
@@ -41,9 +43,10 @@ To add or replace a method, you need to create a function matching the following
 ```typescript
 interface WebDAVRequest
 {
-    (arg : MethodCallArgs, callback : () => void) : void
+    (arg : MethodCallArgs, callback : () => void) : void // Unchunked version
 
-    chunked ?: (arg : MethodCallArgs, callback : () => void) => void
+    chunked ?: (arg : MethodCallArgs, callback : () => void) => void // Chunked version
+    isValidFor ?: (type ?: ResourceType) => boolean // Test if the method is allowed (to display or not in the 'Allow' header'
 }
 ```
 
