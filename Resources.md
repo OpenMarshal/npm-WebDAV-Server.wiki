@@ -12,10 +12,6 @@ interface IResource
     delete(callback : SimpleCallback)
     moveTo(parent : IResource, newName : string, overwrite : boolean, callback : SimpleCallback)
     rename(newName : string, callback : Return2Callback<string, string>)
-
-    // ****************************** Tests ****************************** //
-    isSame(resource : IResource, callback : ReturnCallback<boolean>)
-    isOnTheSameFSWith(resource : IResource, callback : ReturnCallback<boolean>)
     
     // ****************************** Content ****************************** //
     write(targetSource : boolean, callback : ReturnCallback<Writable>)
@@ -45,10 +41,13 @@ interface IResource
     creationDate(callback : ReturnCallback<number>)
     lastModifiedDate(callback : ReturnCallback<number>)
     webName(callback : ReturnCallback<string>)
+    displayName?(callback : ReturnCallback<string>)
     type(callback : ReturnCallback<ResourceType>)
 }
 ```
 For more information about the above callbacks, look at the [[Common callbacks page|Common callbacks]].
+
+For more information about each method, look at the [[Custom resources page|Custom resources]].
 
 A resource can have :
 
@@ -71,6 +70,7 @@ Locks | All | `getLocks(callback : ReturnCallback<Lock[]>)`
 ||| `getAvailableLocks(callback : ReturnCallback<LockKind[]>)`
 ||| `getLock(uuid : string, callback : ReturnCallback<Lock>)`
 A name | All | `webName(callback : ReturnCallback<string>)`
+A name to display | None | `displayName?(callback : ReturnCallback<string>)`
 A creation date | All | `creationDate(callback : ReturnCallback<number>)`
 A modification date | All | `lastModifiedDate(callback : ReturnCallback<number>)`
 A type | All | `type(callback : ReturnCallback<ResourceType>)`
