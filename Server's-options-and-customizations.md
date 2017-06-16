@@ -33,7 +33,18 @@ strictMode | `false` | Define if the server must blindly follow the WebDAV RFC (
 https | `null` | Define the options to start an HTTPS request listener. This option is directly passed to [`https.createServer(...)`](https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener).
 serverName | `'webdav-server'` | Define the name of the server which will display in the `Server` HTTP header.
 version | *npm version* | Define the version of the server to display in the `Server` HTTP header.
-autoSave | `null` | Define an auto-saver to automatically save the state of the server and taking care of any conflict which can happen while writing the persistence file and limit the number of writes when some are not required (3 PUT in a row will lead to 2 writes, the first and last ones) (the GET request, for instance, doesn't lead to a write). The `autoSave` option is an `object` of type : `{ treeFilePath : string, tempTreeFilePath : string, onSaveError ?: (error : Error) => void, streamProvider ?: (inputStream : Writable, callback : (outputStream ?: Writable) => void) => void }`.
+autoSave | `null` | Define an auto-saver to automatically save the state of the server and taking care of any conflict which can happen while writing the persistence file and limit the number of writes when some are not required (3 PUT in a row will lead to 2 writes, the first and last ones) (the GET request, for instance, doesn't lead to a write).
+
+The `autoSave` option is an `object` of type :
+```typescript
+interface IAutoSave
+{
+    treeFilePath : string,
+    tempTreeFilePath : string,
+    onSaveError ?: (error : Error) => void,
+    streamProvider ?: (inputStream : Writable, callback : (outputStream ?: Writable) => void) => void
+}
+```
 
 ## HTTP methods
 
