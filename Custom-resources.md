@@ -390,7 +390,10 @@ new webdav.ResourceTester({
     (willCreate, cb) => cb(new webdav.VirtualFile('test'))
 ).run((results) => {
     // Display the results of the tests
-    console.log(results.all.isValid, results.all.errors);
+    console.log(results.all.isValid);
+    if(results.all.errors)
+        for(const value of results.all.errors)
+            console.log(value.toString());
 });
 ```
 
@@ -425,6 +428,9 @@ new webdav.ResourceTester({
             cb(new webdav.PhysicalFolder(name))
     }
 ).run((results) => {
-    isValid(results.all.isValid, results.all.errors);
+    console.log(results.all.isValid);
+    if(results.all.errors)
+        for(const value of results.all.errors)
+            console.log(value.toString());
 })
 ```
