@@ -19,6 +19,7 @@
   * [webName](#webname)
   * [displayName](#displayname)
   * [type](#type)
+* [Tests](#tests)
 
 ## Inheritance
 
@@ -359,3 +360,71 @@ interface IResource
 This method returns the type of the resource.
 
 For more information about the type of a resource, take a look at [here](https://github.com/OpenMarshal/npm-WebDAV-Server/wiki/Resources#type).
+
+## Tests
+
+You can easily test a large portion of your custom resource thanks to the `ResourceTester` class.
+Here is a little sample of the code to use :
+
+```typescript
+new webdav.ResourceTester({
+    canHaveVirtualFolderChildren: false,
+    canHaveVirtualFileChildren: false,
+    canGetLastModifiedDate: true,
+    canGetCreationDate: true,
+    canRemoveChildren: false,
+    canHaveChildren: false,
+    canGetChildren: false,
+    canGetMimeType: true,
+    canBeCreated: true,
+    canBeDeleted: true,
+    canBeRenamed: true,
+    canGetSize: true,
+    canBeMoved: true,
+    canWrite: true,
+    canRead: true,
+    canLock: true
+},
+    // For each battery of tests, create the resource to test
+    // willCreate : A value of true means you must not call the '.create(...)' method because it will be tested
+    (willCreate, cb) => cb(new webdav.VirtualFile('test'))
+).run((results) => {
+    // Display the results of the tests
+    console.log(results.all.isValid, results.all.errors);
+});
+```
+
+Here is an example using the `willCreate` :
+```typescript
+new webdav.ResourceTester({
+    canHaveVirtualFolderChildren: true,
+    canHaveVirtualFileChildren: true,
+    canGetLastModifiedDate: true,
+    canGetCreationDate: true,
+    canRemoveChildren: true,
+    canHaveChildren: true,
+    canGetChildren: true,
+    canGetMimeType: false,
+    canBeCreated: true,
+    canBeDeleted: true,
+    canBeRenamed: true,
+    canGetSize: false,
+    canBeMoved: true,
+    canWrite: false,
+    canRead: false
+},
+    (willCreate, cb) => {
+        const name = path.join(rootFolder, 'testFolder' + (++fid2).toString());
+        if(!willCreate)
+        {
+            fs.mkdir(name, () => {
+                cb(new webdav.PhysicalFolder(name))
+            })
+        }
+        else
+            cb(new webdav.PhysicalFolder(name))
+    }
+).run((results) => {
+    isValid(results.all.isValid, results.all.errors);
+})
+```
