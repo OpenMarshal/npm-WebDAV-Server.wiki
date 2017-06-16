@@ -34,6 +34,7 @@ https | `null` | Define the options to start an HTTPS request listener. This opt
 serverName | `'webdav-server'` | Define the name of the server which will display in the `Server` HTTP header.
 version | *npm version* | Define the version of the server to display in the `Server` HTTP header.
 autoSave | `null` | Define an auto-saver to automatically save the state of the server and taking care of any conflict which can happen while writing the persistence file and limit the number of writes when some are not required (3 PUT in a row will lead to 2 writes, the first and last ones) (the GET request, for instance, doesn't lead to a write).
+autoLoad | `null` | Define the way the `autoLoad` method will behave whenn called. It is designed to load a file saved by the `autoSave`.
 
 The `autoSave` option is an `object` of type :
 ```typescript
@@ -43,6 +44,16 @@ interface IAutoSave
     tempTreeFilePath : string,
     onSaveError ?: (error : Error) => void,
     streamProvider ?: (inputStream : Writable, callback : (outputStream ?: Writable) => void) => void
+}
+```
+
+The `autoLoad` option is an `object` of type :
+```typescript
+interface IAutoLoad
+{
+    treeFilePath : string,
+    fsManagers : FSManager[],
+    streamProvider ?: (inputStream : Readable, callback : (outputStream ?: Readable) => void) => void
 }
 ```
 
