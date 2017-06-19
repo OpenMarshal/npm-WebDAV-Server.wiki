@@ -19,6 +19,7 @@
   * [webName](#webname)
   * [displayName](#displayname)
   * [type](#type)
+  * [gateway](#gateway)
 * [Tests](#tests)
 
 ## Inheritance
@@ -66,6 +67,9 @@ interface IResource
     webName(callback : ReturnCallback<string>)
     displayName?(callback : ReturnCallback<string>)
     type(callback : ReturnCallback<ResourceType>)
+    
+    // ****************************** Gateway ****************************** //
+    gateway?(arg : MethodCallArgs, path : FSPath, callback : (error : Error, resource ?: IResource) => void)
 }
 ```
 
@@ -360,6 +364,22 @@ interface IResource
 This method returns the type of the resource.
 
 For more information about the type of a resource, take a look at [here](https://github.com/OpenMarshal/npm-WebDAV-Server/wiki/Resources#type).
+
+### gateway
+
+```typescript
+interface IResource
+{
+    gateway?(arg : MethodCallArgs, path : FSPath, callback : (error : Error, resource ?: IResource) => void)
+    // [...]
+}
+```
+
+This method is optional but when it is provided, it will tell the server to delegate its resource search based on the path to this method.
+
+This way, if the server looks for the resource at `/folder1/folder2/folder3/file.txt` and the resource at `/folder1/folder2` implements the `gateway` method, then the server will stop at `/folder1/folder2` and ask call the resource's `gateway` method to provide the resource at `/folder3/file.txt`.
+
+Because the `arg : MethodCallArgs` is provided, this method can provide a different resource tree depending on the user connected, the headers, etc...
 
 ## Tests
 
