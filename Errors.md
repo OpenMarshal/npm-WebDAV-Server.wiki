@@ -40,6 +40,7 @@ ExpectedAFileResourceType | Expected a file resource type.
 NoMimeTypeForAFolder | Cannot get the mime type of a folder type resource.
 NoSizeForAFolder | Cannot get the size of a folder type resource.
 IllegalArguments | Illegal arguments.
+MustIgnore | There was an error but it must not stop the processing.
 
 ## HTTP errors
 
