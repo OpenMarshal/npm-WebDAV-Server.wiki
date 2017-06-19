@@ -381,6 +381,8 @@ This way, if the server looks for the resource at `/folder1/folder2/folder3/file
 
 Because the `arg : MethodCallArgs` is provided, this method can provide a different resource tree depending on the user connected, the headers, etc...
 
+You might find more information at the [[dedicated page|Gateway]].
+
 ## Tests
 
 You can easily test a large portion of your custom resource thanks to the `ResourceTester` class.
