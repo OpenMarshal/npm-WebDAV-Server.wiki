@@ -43,6 +43,9 @@ interface IResource
     webName(callback : ReturnCallback<string>)
     displayName?(callback : ReturnCallback<string>)
     type(callback : ReturnCallback<ResourceType>)
+    
+    // ****************************** Gateway ****************************** //
+    gateway?(arg : MethodCallArgs, path : FSPath, callback : (error : Error, resource ?: IResource) => void)
 }
 ```
 For more information about the above callbacks, look at the [[Common callbacks page|Common callbacks]].
