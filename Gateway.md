@@ -15,4 +15,4 @@ export interface IResource
 
 Because the `arg : MethodCallArgs` is an argument of this method, you can provide a different resource tree based on the request or the connected user.
 
-You can find an example [here](https://github.com/OpenMarshal/npm-WebDAV-Server/tree/master/examples/gatewayFTP).
+You can find an example with the [FTP Gateway](https://github.com/OpenMarshal/npm-WebDAV-Server/tree/master/examples/gatewayFTP) and with the [Physical Gateway](https://github.com/OpenMarshal/npm-WebDAV-Server/tree/master/examples/gatewayPhysical).
