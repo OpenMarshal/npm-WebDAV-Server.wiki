@@ -164,7 +164,7 @@ The resource must be renamed (if needed).
 The resource must **NOT** overwrite/delete a conflicting resource if the `overwrite` parameter is equals to `false`.
 The resource must call the `callback` with the error `Errors.ResourceAlreadyExists` if an overwrite was needed but it was not allowed.
 
-This is a lot to handle for a little method, but it can use some help from the `StandardResource.standardMoveTo(...)` static method.
+This is a lot to handle for a little method, but it can use some help from the `StandardResource.standardMoveTo(...)` static method. This method will move by copy the resource, involving the creation of a new resource and the deletion of the old one (and manage overwrite if needed). This behaviour is intended to fit most of situations.
 
 ### rename
 
