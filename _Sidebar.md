@@ -2,6 +2,7 @@
 * [[Install|Installation]]
 * [[Quick Start Guide]]
 * [[Examples]]
+* [[Features]]
 * Resource concepts
   * [[Resources]]
   * [[Locking system]]
