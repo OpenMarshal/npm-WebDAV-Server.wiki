@@ -30,9 +30,9 @@ A method must follow the `HTTPMethod` interface :
 ```typescript
 interface HTTPMethod
 {
-    unchunked?(ctx : RequestContext, data : Buffer, callback : () => void) : void
-    chunked?(ctx : RequestContext, inputStream : Readable, callback : () => void) : void
-    isValidFor?(type ?: ResourceType) : boolean
+    unchunked?(ctx : HTTPRequestContext, data : Buffer, callback : () => void) : void
+    chunked?(ctx : HTTPRequestContext, inputStream : Readable, callback : () => void) : void
+    isValidFor?(ctx : HTTPRequestContext, type ?: ResourceType) : boolean
 }
 ```
 
@@ -44,7 +44,7 @@ If the `isValidFor` method is defined, it will be used to check if the method is
 
 The `chunked` method is useful if you expect a large content. It will allow the management of the request content as a stream.
 
-The `RequestContext` class is the request/response manager, allowing the method to get information from the request and to send data to the client. It simplify some tasks such as finding a header without case sensitivity or getting a resource from its path.
+The `HTTPRequestContext` class is the request/response manager, allowing the method to get information from the request and to send data to the client. It simplify some tasks such as finding a header without case sensitivity or getting a resource from its path.
 
 ### Adding the method to the server
 
