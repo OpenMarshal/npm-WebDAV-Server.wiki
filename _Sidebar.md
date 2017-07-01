@@ -45,17 +45,17 @@
   * [[Road map]]
   * [[Troubleshooting]]
 
-[Quick Start Guide v2]: ../Quick-Start-Guide-%5Bv2%5D
-[Examples v2]: ../Examples-%5Bv2%5D
-[Concepts v2]: ../Concepts-%5Bv2%5D
-[Authentication system v2]: ../Authentication-system-%5Bv2%5D
-[User management and privileges v2]: ../User-management-and-privileges-%5Bv2%5D
-[Request context v2]: ../Request-context-%5Bv2%5D
-[Server's options and customizations v2]: ../Server's-options-and-customizations-%5Bv2%5D
-[Supported WebDAV methods v2]: ../Supported-WebDAV-methods-%5Bv2%5D
-[WebDAV headers and body v2]: ../WebDAV-headers-and-body-%5Bv2%5D
-[Common callbacks v2]: ../Common-callbacks-%5Bv2%5D
-[Persistence v2]: ../Persistence-%5Bv2%5D
-[Errors v2]: ../Errors-%5Bv2%5D
-[Custom File System v2]: ../Custom-File-System-%5Bv2%5D
-[Custom Serializer v2]: ../Persistence-%5Bv2%5D
+[Quick Start Guide v2]: Quick-Start-Guide-%5Bv2%5D
+[Examples v2]: Examples-%5Bv2%5D
+[Concepts v2]: Concepts-%5Bv2%5D
+[Authentication system v2]: Authentication-system-%5Bv2%5D
+[User management and privileges v2]: User-management-and-privileges-%5Bv2%5D
+[Request context v2]: Request-context-%5Bv2%5D
+[Server's options and customizations v2]: Server's-options-and-customizations-%5Bv2%5D
+[Supported WebDAV methods v2]: Supported-WebDAV-methods-%5Bv2%5D
+[WebDAV headers and body v2]: WebDAV-headers-and-body-%5Bv2%5D
+[Common callbacks v2]: Common-callbacks-%5Bv2%5D
+[Persistence v2]: Persistence-%5Bv2%5D
+[Errors v2]: Errors-%5Bv2%5D
+[Custom File System v2]: Custom-File-System-%5Bv2%5D
+[Custom Serializer v2]: Persistence-%5Bv2%5D
