@@ -1,6 +1,6 @@
 ## Install the module and import it into your own project
 
-You can find the install/import steps [[here|Installation-%5Bv2%5D]].
+You can find the install/import steps [[here|Installation]].
 
 ## Create your first WebDAV server from the module
 
@@ -80,4 +80,6 @@ server.autoLoad((e) => {
 })
 ```
 
-To see more, you are invited to visit the [[examples page|Examples-%5Bv2%5D]].
+To see more, you are invited to visit the [examples page][Examples].
+
+[Examples]: Examples-%5Bv2%5D
