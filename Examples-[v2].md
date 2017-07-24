@@ -1,5 +1,18 @@
 You can find more examples [here](https://github.com/OpenMarshal/npm-WebDAV-Server/tree/master/examples).
 
+## Using the physical file system to map a physical folder
+```javascript
+// TypeScript
+import { v2 as webdav } from 'webdav-server'
+// Javascript
+const webdav = require('webdav-server').v2;
+
+const server = new webdav.WebDAVServer();
+server.setFileSystem('/physicalFolder', new webdav.PhysicalFileSystem('/my/path/to/the/folder'), (success) => {
+    server.start(() => console.log('READY'));
+})
+```
+
 ## User system and user rights
 ```javascript
 // TypeScript
