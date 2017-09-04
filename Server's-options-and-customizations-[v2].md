@@ -163,6 +163,23 @@ server.rootFileSystem().addSubTree({
 })
 ```
 
+You can also specify the content of the files :
+```typescript
+server.rootFileSystem().addSubTree({
+    'folder1': {                                     // /folder1
+        'file1.txt': 'content of the file no 1',     // /folder1/file1.txt
+        'file2.txt': 'content of the file no 2',     // /folder1/file2.txt
+        'folder2': {
+            'file3.txt': 'content of the file no 3'  // /folder1/folder2/file1.txt
+        }
+    },
+    'file0.txt': 'content of the file no 0'          // /file0.txt
+}, (e) => {
+    if(e)
+        throw e;
+})
+```
+
 ## After/Before listeners
 
 You can execute a code or filter requests by using the after/before listeners. The after listeners are executed after the method function and the before listeners are executed before the method function. You can add a listener with :
