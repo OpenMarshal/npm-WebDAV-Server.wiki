@@ -17,7 +17,7 @@ const server = new webdav.WebDAVServer({
 });
 
 server.afterRequest((arg, next) => {
-    console.log('>>', arg.request.method, arg.uri, '>', arg.response.statusCode, arg.response.statusMessage);
+    console.log('>>', arg.request.method, arg.fullUri(), '>', arg.response.statusCode, arg.response.statusMessage);
     next();
 })
 
