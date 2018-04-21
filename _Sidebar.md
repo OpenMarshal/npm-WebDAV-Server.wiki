@@ -17,6 +17,8 @@
     * [Errors][Errors v2]
   * Customizing
     * [Custom File System][Custom File System v2]
+    * [Custom Lock Manager][Custom Lock Manager v2]
+    * [Custom Property Manager][Custom Property Manager v2]
     * [Custom Serializer][Custom Serializer v2]
 * Version 1 *[Obselete]*
   * [[Install|Installation]]
