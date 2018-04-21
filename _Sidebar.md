@@ -60,4 +60,6 @@
 [Persistence v2]: Persistence-%5Bv2%5D
 [Errors v2]: Errors-%5Bv2%5D
 [Custom File System v2]: Custom-File-System-%5Bv2%5D
+[Custom Property Manager v2]: Custom-Property-Manager-%5Bv2%5D
+[Custom Lock Manager v2]: Custom-Lock-Manager-%5Bv2%5D
 [Custom Serializer v2]: Persistence-%5Bv2%5D
