@@ -20,6 +20,7 @@
     * [Custom Lock Manager][Custom Lock Manager v2]
     * [Custom Property Manager][Custom Property Manager v2]
     * [Custom Serializer][Custom Serializer v2]
+    * [Custom Storage Manager][Custom Storage Manager v2]
 * Version 1 *[Obselete]*
   * [[Install|Installation]]
   * [[Quick Start Guide]]
@@ -63,3 +64,4 @@
 [Custom Property Manager v2]: Custom-Property-Manager-%5Bv2%5D
 [Custom Lock Manager v2]: Custom-Lock-Manager-%5Bv2%5D
 [Custom Serializer v2]: Persistence-%5Bv2%5D
+[Custom Storage Manager v2]: Custom-Storage-Manager-%5Bv2%5D
