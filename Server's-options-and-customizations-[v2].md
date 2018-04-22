@@ -13,9 +13,9 @@ Here is the complete list of supported options :
 Key | Default value | Description
 -|-|-
 requireAuthentification | `false` | Define if your require to be authenticated.
-httpAuthentication | `new HTTPBasicAuthentication('default realm')` | Define the object which will provide the authentication method (HTTP : Basic, Digest, custom, etc).
-privilegeManager | `new PrivilegeManager()` | Allow to check the privileges of the user (grant or restrict access).
-rootFileSystem | `new VirtualFileSystem()` | The root resource to use as `/`.
+httpAuthentication | `new HTTPBasicAuthentication('default realm')` | Define the object which will provide the authentication method (HTTP : Basic, Digest, custom, etc).<br>[📘 Learn more.][Authentication system v2]
+privilegeManager | `new PrivilegeManager()` | Allow to check the privileges of the user (grant or restrict access).<br>[📘 Learn more.][User management and privileges v2]
+rootFileSystem | `new VirtualFileSystem()` | The root resource to use as `/`.<br>[📘 Learn more.][Custom File System v2]
 lockTimeout | `3600` | Define the lock timeout.
 strictMode | `false` | Define if the server must blindly follow the WebDAV RFC (`true`) or allow more flexibility (`false`) (for instance disallow a body in a request which doesn't use a body).
 hostname | `'::'` | Define the scope of the listening server.
@@ -25,7 +25,7 @@ serverName | `'webdav-server'` | Define the name of the server which will displa
 version | *npm version* | Define the version of the server to display in the `Server` HTTP header.
 autoSave | `null` | Define an auto-saver to automatically save the state of the server and taking care of any conflict which can happen while writing the persistence file and limit the number of writes when some are not required (3 PUT in a row will lead to 2 writes, the first and last ones) (the GET request, for instance, doesn't lead to a write).
 autoLoad | `null` | Define the way the `autoLoad` method will behave when called. It is designed to load a file saved by the `autoSave`.
-storageManager | `new NoStorageManager()` | Define the storage manager to manage the storage capacity. For instance: `PerUserStorageManager`
+storageManager | `new NoStorageManager()` | Define the storage manager to manage the storage capacity (an existing implementation: `PerUserStorageManager`).<br>[📘 Learn more.][Custom Storage Manager v2]
 
 ### autoSave
 
@@ -213,3 +213,7 @@ server.beforeRequest((ctx, next) => {
 If you don't call `ctx.exit()`, then you **MUST** call `next()`, otherwise the request execution will stop at the end of the function. Both `ctx.exit()` and `next()` can be called asynchronously but they must not be called twice. Only on of these functions must be called, not both.
 
 [Supported WebDAV methods]: Supported-WebDAV-methods-%5Bv2%5D
+[Custom Storage Manager v2]: Custom-Storage-Manager-%5Bv2%5D
+[Authentication system v2]: Authentication-system-%5Bv2%5D
+[Custom File System v2]: Custom-File-System-%5Bv2%5D
+[User management and privileges v2]: User-management-and-privileges-%5Bv2%5D
