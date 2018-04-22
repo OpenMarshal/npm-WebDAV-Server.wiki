@@ -25,7 +25,7 @@ serverName | `'webdav-server'` | Define the name of the server which will displa
 version | *npm version* | Define the version of the server to display in the `Server` HTTP header.
 autoSave | `null` | Define an auto-saver to automatically save the state of the server and taking care of any conflict which can happen while writing the persistence file and limit the number of writes when some are not required (3 PUT in a row will lead to 2 writes, the first and last ones) (the GET request, for instance, doesn't lead to a write).
 autoLoad | `null` | Define the way the `autoLoad` method will behave when called. It is designed to load a file saved by the `autoSave`.
-storageManager | `new NoStorageManager()` | Define the storage manager to manage the storage capacity.<br>For instance:<br>`new PerUserStorageManager(nbBytesPerUser)`
+storageManager | `new NoStorageManager()` | Define the storage manager to manage the storage capacity. For instance: `PerUserStorageManager`
 
 ### autoSave
 
