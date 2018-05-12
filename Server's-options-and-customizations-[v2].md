@@ -26,6 +26,7 @@ version | *npm version* | Define the version of the server to display in the `Se
 autoSave | `null` | Define an auto-saver to automatically save the state of the server and taking care of any conflict which can happen while writing the persistence file and limit the number of writes when some are not required (3 PUT in a row will lead to 2 writes, the first and last ones) (the GET request, for instance, doesn't lead to a write).
 autoLoad | `null` | Define the way the `autoLoad` method will behave when called. It is designed to load a file saved by the `autoSave`.
 storageManager | `new NoStorageManager()` | Define the storage manager to manage the storage capacity (an existing implementation: `PerUserStorageManager`).<br>[📘 Learn more.][Custom Storage Manager v2]
+enableLocationTag | `false` | Enable the tag `<DAV:location>` in the response of the `PROPFIND` requests. It is disabled by default because it is causing trouble in *Finder* of *OS X*.
 
 ### autoSave
 
