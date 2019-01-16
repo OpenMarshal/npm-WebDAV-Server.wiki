@@ -27,7 +27,7 @@ autoSave | `null` | Define an auto-saver to automatically save the state of the 
 autoLoad | `null` | Define the way the `autoLoad` method will behave when called. It is designed to load a file saved by the `autoSave`.
 storageManager | `new NoStorageManager()` | Define the storage manager to manage the storage capacity (an existing implementation: `PerUserStorageManager`).<br>[📘 Learn more.][Custom Storage Manager v2]
 enableLocationTag | `false` | Enable the tag `<DAV:location>` in the response of the `PROPFIND` requests. It is disabled by default because it is causing trouble in *Finder* of *OS X*.
-maxRequestDepth | `1` | Define the maximum value the `Depth` header can have in a request (negative values = `Infinity`).
+maxRequestDepth | `1` | Define the maximum value the `Depth` header can have in a request (negative values = `Infinity`). Note that this option can take any number, not only `0`, `1` and `Infinity`.
 
 ### autoSave
 
