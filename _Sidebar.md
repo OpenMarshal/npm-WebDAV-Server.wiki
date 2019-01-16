@@ -21,7 +21,7 @@
     * [Custom Property Manager][Custom Property Manager v2]
     * [Custom Serializer][Custom Serializer v2]
     * [Custom Storage Manager][Custom Storage Manager v2]
-* Version 1 *[Obselete]*
+* Version 1 *[Obsolete]*
   * [[Install|Installation]]
   * [[Quick Start Guide]]
   * [[Examples]]
