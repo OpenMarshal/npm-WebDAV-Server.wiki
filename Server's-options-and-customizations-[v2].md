@@ -13,10 +13,10 @@ Here is the complete list of supported options :
 Key | Default value | Description
 -|-|-
 requireAuthentification | `false` | Define if your require to be authenticated.
-httpAuthentication | `new HTTPBasicAuthentication('default realm')` | Define the object which will provide the authentication method (HTTP : Basic, Digest, custom, etc).<br>[📘 Learn more.][Authentication system v2]
-privilegeManager | `new PrivilegeManager()` | Allow to check the privileges of the user (grant or restrict access).<br>[📘 Learn more.][User management and privileges v2]
-rootFileSystem | `new VirtualFileSystem()` | The root resource to use as `/`.<br>[📘 Learn more.][Custom File System v2]
-lockTimeout | `3600` | Define the lock timeout.
+httpAuthentication | `new HTTPBasicAuthentication('default realm')` | Define the object which will provide the authentication method (HTTP : Basic, Digest, custom, etc).<br>[Learn more.][Authentication system v2]
+privilegeManager | `new PrivilegeManager()` | Allow to check the privileges of the user (grant or restrict access).<br>[Learn more.][User management and privileges v2]
+rootFileSystem | `new VirtualFileSystem()` | The root resource to use as `/`.<br>[Learn more.][Custom File System v2]
+lockTimeout | `3600` | Define the lock timeout (in seconds).
 strictMode | `false` | Define if the server must blindly follow the WebDAV RFC (`true`) or allow more flexibility (`false`) (for instance disallow a body in a request which doesn't use a body).
 hostname | `'::'` | Define the scope of the listening server.
 https | `null` | Define the options to start an HTTPS request listener. This option is directly passed to [`https.createServer(...)`](https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener).
@@ -25,7 +25,7 @@ serverName | `'webdav-server'` | Define the name of the server which will displa
 version | *npm version* | Define the version of the server to display in the `Server` HTTP header.
 autoSave | `null` | Define an auto-saver to automatically save the state of the server and taking care of any conflict which can happen while writing the persistence file and limit the number of writes when some are not required (3 PUT in a row will lead to 2 writes, the first and last ones) (the GET request, for instance, doesn't lead to a write).
 autoLoad | `null` | Define the way the `autoLoad` method will behave when called. It is designed to load a file saved by the `autoSave`.
-storageManager | `new NoStorageManager()` | Define the storage manager to manage the storage capacity (an existing implementation: `PerUserStorageManager`).<br>[📘 Learn more.][Custom Storage Manager v2]
+storageManager | `new NoStorageManager()` | Define the storage manager to manage the storage capacity (an existing implementation: `PerUserStorageManager`).<br>[Learn more.][Custom Storage Manager v2]
 enableLocationTag | `false` | Enable the tag `<DAV:location>` in the response of the `PROPFIND` requests. It is disabled by default because it is causing trouble in *Finder* of *OS X*.
 maxRequestDepth | `1` | Define the maximum value the `Depth` header can have in a request (negative values = `Infinity`). Note that this option can take any number, not only `0`, `1` and `Infinity`.
 
