@@ -10,6 +10,7 @@
   * Server concepts
     * [Request context][Request context v2]
     * [Server's options and customizations][Server's options and customizations v2]
+    * [Server's events][Server's events v2]
     * [Supported WebDAV methods][Supported WebDAV methods v2]
     * [WebDAV headers and body][WebDAV headers and body v2]
     * [Common callbacks][Common callbacks v2]
