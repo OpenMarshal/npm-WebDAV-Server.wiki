@@ -56,6 +56,7 @@
 [User management and privileges v2]: User-management-and-privileges-%5Bv2%5D
 [Request context v2]: Request-context-%5Bv2%5D
 [Server's options and customizations v2]: Server's-options-and-customizations-%5Bv2%5D
+[Server's events v2]: Server's-events-%5Bv2%5D
 [Supported WebDAV methods v2]: Supported-WebDAV-methods-%5Bv2%5D
 [WebDAV headers and body v2]: WebDAV-headers-and-body-%5Bv2%5D
 [Common callbacks v2]: Common-callbacks-%5Bv2%5D
