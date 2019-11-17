@@ -22,6 +22,7 @@
     * [Custom Property Manager][Custom Property Manager v2]
     * [Custom Serializer][Custom Serializer v2]
     * [Custom Storage Manager][Custom Storage Manager v2]
+    * [Templates for customization][Templates for customization v2]
 * Version 1 *[Obsolete]*
   * [[Install|Installation]]
   * [[Quick Start Guide]]
@@ -63,6 +64,7 @@
 [Persistence v2]: Persistence-%5Bv2%5D
 [Errors v2]: Errors-%5Bv2%5D
 [Custom File System v2]: Custom-File-System-%5Bv2%5D
+[Templates for customization v2]: Templates-for-customization-%5Bv2%5D
 [Custom Property Manager v2]: Custom-Property-Manager-%5Bv2%5D
 [Custom Lock Manager v2]: Custom-Lock-Manager-%5Bv2%5D
 [Custom Serializer v2]: Persistence-%5Bv2%5D
